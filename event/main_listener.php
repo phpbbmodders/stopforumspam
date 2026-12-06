@@ -360,20 +360,21 @@ class main_listener implements EventSubscriberInterface
 	}
 
 	/**
-	* viewtopic_before_f_read_check() 	inject lang vars and grab admins and mods
+	* viewtopic_before_f_read_check() 	grab admins and mods, for the viewers who can report posts
 	* @param 		$event				event object
 	* @return		void
 	* @access		public
 	*/
 	public function viewtopic_before_f_read_check($event)
 	{
-		if ($this->config['allow_sfs'])
+		// Only admins and the forum's moderators get the report link (see viewtopic_modify_post_row), so only
+		// they need the list. Looking it up for every visitor would run board-wide ACL queries on every topic
+		// view while the list isn't cached, e.g. after a cache purge: enough to take a busy board down
+		if ($this->config['allow_sfs'] && !empty($this->config['sfs_api_key']) &&
+			($this->auth->acl_get('a_') || $this->auth->acl_get('m_', (int) $event['forum_id'])))
 		{
-			if (!empty($this->config['sfs_api_key']))
-			{
-				// get mods and admins
-				$this->sfs_admins_mods = $this->sfsgroups->getadminsmods($event['forum_id']);
-			}
+			// get mods and admins
+			$this->sfs_admins_mods = $this->sfsgroups->getadminsmods($event['forum_id']);
 		}
 	}
 
