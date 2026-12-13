@@ -73,6 +73,25 @@ The SFS API takes a `notorexit` flag that leaves Tor exit nodes out of the
 IP check. Add a Yes/No setting for it, off by default so behavior doesn't
 change for existing boards.
 
+## Name the blocked form in the log
+
+Came up in a support question on phpBB.com:
+https://www.phpbb.com/customise/db/extension/phpbb_3.1_stop_forum_spam/support/topic/258904
+
+Registration, guest posts, phpBB's contact page and the Contact Admin form
+all write the same "Stop Forum Spam triggered" log entry. An administrator
+can't tell which form was used. With the board disabled, a block on the
+contact page, which stays open, looks like someone reached registration.
+
+Planned: show the form in each entry, for example "Form: Contact page".
+
+- Keep the `LOG_SFS_MESSAGE` key. SFS Companion uses it to list and prune
+  blocked attempts.
+- Entries logged before the change have no form stored and must still
+  display correctly.
+- Contact Admin shares `user_sfs_validate_registration()` with registration,
+  so that method has to tell the two apart.
+
 ## Requests from the extension audit
 
 ### Profile reporting with evidence safeguards
