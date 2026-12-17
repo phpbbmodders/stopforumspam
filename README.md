@@ -16,14 +16,13 @@ Checks registrations and guest posts against the Stop Forum Spam database and le
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><a href="docs/images/stopforumspam-acp-settings.png"><img src="docs/images/stopforumspam-acp-settings.png" width="280" alt="The Stop Forum Spam settings page in the ACP"></a><br>ACP settings</td>
-    <td align="center"><a href="docs/images/stopforumspam-report-button.png"><img src="docs/images/stopforumspam-report-button.png" width="420" alt="The Report to Stop Forum Spam button on a post, outlined"></a><br>The report button moderators see on posts (outlined)</td>
-  </tr>
-</table>
+<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="569"></a>
 
-Click a screenshot for the full size. They are also on the [Screenshots wiki page](https://github.com/phpbbmodders/stopforumspam/wiki/Screenshots).
+<a href="docs/images/screenshots/stopforumspam-report-button.png"><img src="docs/images/screenshots/stopforumspam-report-button.png" alt="The Report to Stop Forum Spam button on a post, outlined" width="640" height="67"></a>
+
+<a href="docs/images/screenshots/stopforumspam-disapprove-report.png"><img src="docs/images/screenshots/stopforumspam-disapprove-report.png" alt="The Report the poster to Stop Forum Spam checkbox on the Disapprove post form" width="640" height="149"></a>
+
+More, with captions: [all screenshots](docs/images/screenshots/README.md).
 
 ## Requirements
 

@@ -12,7 +12,7 @@
 *.ico binary
 
 tests/			export-ignore
-docs/images/	export-ignore
+docs/	export-ignore
 .github/		export-ignore
 .gitignore		export-ignore
 .gitattributes	export-ignore
@@ -21,4 +21,3 @@ build.xml		export-ignore
 composer.lock	export-ignore
 README.md		export-ignore
 .editorconfig	export-ignore
-docs/update/	export-ignore
