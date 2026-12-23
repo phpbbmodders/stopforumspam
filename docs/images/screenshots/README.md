@@ -6,7 +6,7 @@ Screenshots of Stop Forum Spam 1.7.0-dev on phpBB 3.3.20 with the prosilver styl
 
 ACP » Extensions » Stop Forum Spam » Stop Forum Spam Settings.
 
-<a href="stopforumspam-acp-settings.png"><img src="stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP, from Enable Stop Forum Spam down to the Build cache of Admins and Mods button" width="640" height="569"></a>
+<a href="stopforumspam-acp-settings.png"><img src="stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP, from Enable Stop Forum Spam down to the Build cache of Admins and Mods button" width="640" height="576"></a>
 
 ## Reporting a spammer
 

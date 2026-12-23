@@ -17,7 +17,7 @@ Checks registrations and guest posts against the Stop Forum Spam database and le
 
 ## Screenshots
 
-<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="569"></a>
+<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="576"></a>
 
 <a href="docs/images/screenshots/stopforumspam-report-button.png"><img src="docs/images/screenshots/stopforumspam-report-button.png" alt="The Report to Stop Forum Spam button on a post, outlined" width="640" height="67"></a>
 
