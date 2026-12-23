@@ -20,7 +20,7 @@
 <fieldset>
 	<form id="acp_stopforumspam" method="post" action="{{ U_ACTION }}">
 		<dl>
-			<dt><label for="sfs_enabled">{{ lang('SFS_ENABLED') }}{{ lang('COLON') }}</label><br />{{ lang('SFS_ENABLED_EXPLAIN') }}</dt>
+			<dt><label for="sfs_enabled">{{ lang('SFS_ENABLED') }}{{ lang('COLON') }}</label><br />{{ lang('SFS_ENABLED_EXPLAIN') }}{% if S_SFSCOMPANION_ENABLED %}<br /><br /><strong>{{ lang('SFS_ENABLED_COMPANION') }}</strong>{% endif %}</dt>
 			<dd><input type="radio" class="radio" name="allow_sfs" value="1" {% if ALLOW_SFS %}id="sfs_enabled" checked="checked"{% endif %}/> {{ lang('YES') }} &nbsp;
 				<input type="radio" class="radio" name="allow_sfs" value="0" {% if not ALLOW_SFS %}id="sfs_enabled"  checked="checked"{% endif %} /> {{ lang('NO') }}</dd>
 		</dl>
