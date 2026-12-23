@@ -37,7 +37,8 @@ $lang = array_merge($lang, [
 
 	// ACP entries
 	'SFS_ENABLED'			=> 'Enable Stop Forum Spam',
-	'SFS_ENABLED_EXPLAIN'	=> 'Enable or disable the extension. This applies to both user registration and guest posts.',
+	'SFS_ENABLED_EXPLAIN'	=> 'Turn this board’s own Stop Forum Spam checks on or off. This covers registration, the contact form and guest posts, and the report to Stop Forum Spam buttons.',
+	'SFS_ENABLED_COMPANION'	=> 'SFS Companion is installed. Turning this off stops this extension’s own checks and report buttons, but SFS Companion’s tools keep working. SFS Companion still uses the API key below for reports.',
 	'SFS_THRESHOLD_SCORE'	=> 'Stop Forum Spam threshold',
 	'SFS_THRESHOLD_SCORE_EXPLAIN'	=> 'The extension will check against a threshold (e.g., the number of times a user name, email or IP address is found within the stop forum database). You can input any number between 1 and 99. The lower the number the greater the possibility of a false positive.',
 	'SFS_LOG_MESSAGE'		=> 'Log a message',

@@ -12,11 +12,12 @@ Checks registrations and guest posts against the Stop Forum Spam database and le
 - With a Stop Forum Spam API key, administrators and moderators get a button to report a post's author, and users can optionally report private messages they received. Reports can raise a board notification.
 - On phpBB 3.3.20 or later, moderators can also report a post's author while disapproving the post from the moderation queue.
 - Works with [Contact Admin](https://github.com/phpbbmodders/contactadmin): its contact form is checked too.
+- Works with [SFS Companion](https://github.com/phpbbmodders/sfscompanion): you can turn this board's own checks off with **Enable Stop Forum Spam** and SFS Companion's tools keep working. The settings page says so while SFS Companion is enabled.
 - Settings under **ACP → Extensions → Stop Forum Spam**.
 
 ## Screenshots
 
-<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="569"></a>
+<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="576"></a>
 
 <a href="docs/images/screenshots/stopforumspam-report-button.png"><img src="docs/images/screenshots/stopforumspam-report-button.png" alt="The Report to Stop Forum Spam button on a post, outlined" width="640" height="67"></a>
 

@@ -14,6 +14,7 @@ namespace phpbbmodders\stopforumspam\controller;
 use phpbb\cache\service as cache;
 use phpbb\config\config;
 use phpbb\db\driver\driver_interface as db;
+use phpbb\extension\manager as ext_manager;
 use phpbb\json_response;
 use phpbb\language\language;
 use phpbb\log\log;
@@ -56,6 +57,9 @@ class admin_controller implements admin_interface
 	/** @var db */
 	protected $db;
 
+	/** @var ext_manager */
+	protected $ext_manager;
+
 	/** @var language */
 	protected $language;
 
@@ -92,6 +96,7 @@ class admin_controller implements admin_interface
 	* @param cache					$cache				Cache object
 	* @param config					$config				Config object
 	* @param db						$db					Database object
+	* @param ext_manager			$ext_manager		Extension manager
 	* @param language				$language			Language object
 	* @param log					$log				Log object
 	* @param request				$request			Request object
@@ -108,6 +113,7 @@ class admin_controller implements admin_interface
 			cache $cache,
 			config $config,
 			db $db,
+			ext_manager $ext_manager,
 			language $language,
 			log $log,
 			request $request,
@@ -122,6 +128,7 @@ class admin_controller implements admin_interface
 		$this->cache = $cache;
 		$this->config = $config;
 		$this->db = $db;
+		$this->ext_manager = $ext_manager;
 		$this->language = $language;
 		$this->log = $log;
 		$this->request = $request;
@@ -247,6 +254,8 @@ class admin_controller implements admin_interface
 			'ERROR'			=> !empty($error) ? implode('<br />', $error) : '',
 			'SFS_API_KEY'	=> $this->config['sfs_api_key'],
 			'ALLOW_SFS'		=> ($this->config['allow_sfs'] && $curl_active) ? true : false,
+			// SFS Companion keeps using this extension's API service even with the switch off
+			'S_SFSCOMPANION_ENABLED'	=> $this->ext_manager->is_enabled('phpbbmodders/sfscompanion'),
 			'CURL_ACTIVE'	=> (!$curl_active) ? $this->language->lang('LOG_SFS_NEED_CURL') : false,
 			'SFS_THRESHOLD'	=> (int) $this->config['sfs_threshold'],
 			'SFS_BAN_IP'	=> ($this->config['sfs_ban_ip']) ? true : false,

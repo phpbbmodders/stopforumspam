@@ -8,6 +8,7 @@ services:
             $content_visibility: '@content.visibility'
             $container: '@service_container'
             $db: '@dbal.conn'
+            $ext_manager: '@ext.manager'
             $helper: '@controller.helper'
             $language: '@language'
             $log: '@log'
