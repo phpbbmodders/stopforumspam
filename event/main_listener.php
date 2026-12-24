@@ -35,6 +35,12 @@ class main_listener implements EventSubscriberInterface
 	/** Email frequency Stop Forum Spam returns for a domain it lists as toxic */
 	const TOXIC_EMAIL_FREQUENCY = 255;
 
+	/** Language keys naming the form a blocked attempt came from, shown in its log entry */
+	const FORM_REGISTRATION = 'SFS_FORM_REGISTRATION';
+	const FORM_CONTACTADMIN = 'SFS_FORM_CONTACTADMIN';
+	const FORM_CONTACT_PAGE = 'SFS_FORM_CONTACT_PAGE';
+	const FORM_GUEST_POST = 'SFS_FORM_GUEST_POST';
+
 	/** @var auth */
 	protected $auth;
 
@@ -133,7 +139,7 @@ class main_listener implements EventSubscriberInterface
 			'core.viewtopic_modify_post_row'		=> 'viewtopic_modify_post_row',
 			'core.ucp_pm_view_message'				=> 'ucp_pm_view_message',
 			// Custom events for integration with Contact Admin Extension
-			'phpbbmodders.contactadmin.modify_data_and_error'	=> 'user_sfs_validate_registration',
+			'phpbbmodders.contactadmin.modify_data_and_error'	=> 'user_sfs_validate_contactadmin',
 			// phpBB default contact us page
 			'core.message_admin_form_submit_before'	=> 'message_admin_form_submit_before',
 		];
@@ -165,14 +171,42 @@ class main_listener implements EventSubscriberInterface
 	*/
 	public function user_sfs_validate_registration($event)
 	{
-		if ($this->config['allow_sfs'] == false)
+		$this->validate_registration_data($event, self::FORM_REGISTRATION);
+	}
+
+	/**
+	* user_sfs_validate_contactadmin		validate Contact Admin's form, when that check is turned on
+	*
+	* Its own method, rather than a page name test in the registration check:
+	* phpBB 4.0's routes have no app.php, so that test never matched there
+	*
+	* @param	$event	the event object
+	* @return 	null
+	* @access	public
+	*/
+	public function user_sfs_validate_contactadmin($event)
+	{
+		if (!$this->config['sfs_contactadmin'])
 		{
-			return false;
+			return;
 		}
 
-		if ($this->user->page['page_name'] == 'app.' . $this->php_ext . '/contactadmin' && !$this->config['sfs_contactadmin'])
+		$this->validate_registration_data($event, self::FORM_CONTACTADMIN);
+	}
+
+	/**
+	* validate_registration_data		check a registration or Contact Admin submission
+	*
+	* @param	$event	the event object, with data (username, email) and error
+	* @param	string	$form	FORM_* constant naming the form, for the log entry
+	* @return 	null
+	* @access	private
+	*/
+	private function validate_registration_data($event, $form)
+	{
+		if ($this->config['allow_sfs'] == false)
 		{
-			return false;
+			return;
 		}
 
 		$error_array = $event['error'];
@@ -189,7 +223,7 @@ class main_listener implements EventSubscriberInterface
 		*/
 		if (!count($error_array))
 		{
-			$check = $this->stopforumspam_check($event['data']['username'], $this->user->ip, $event['data']['email']);
+			$check = $this->stopforumspam_check($event['data']['username'], $this->user->ip, $event['data']['email'], $form);
 
 			if ($check)
 			{
@@ -330,7 +364,7 @@ class main_listener implements EventSubscriberInterface
 
 			if (!count($error_array))
 			{
-				$check = $this->stopforumspam_check($event['post_data']['username'], $this->user->ip, $event['post_data']['email']);
+				$check = $this->stopforumspam_check($event['post_data']['username'], $this->user->ip, $event['post_data']['email'], self::FORM_GUEST_POST);
 
 				if ($check)
 				{
@@ -515,7 +549,7 @@ class main_listener implements EventSubscriberInterface
 		*/
 		if (!count($errors))
 		{
-			$check = $this->stopforumspam_check($this->request->variable('name', '', true), $this->user->ip, $this->request->variable('email', ''));
+			$check = $this->stopforumspam_check($this->request->variable('name', '', true), $this->user->ip, $this->request->variable('email', ''), self::FORM_CONTACT_PAGE);
 
 			if ($check)
 			{
@@ -578,10 +612,11 @@ class main_listener implements EventSubscriberInterface
 	* @param 	string	$username 		username from the forum inputs
 	* @param	string	$ip				the users ip
 	* @param	string	$email			email from the forum inputs
+	* @param	string	$form			FORM_* constant naming the form, for the log entry
 	* @return 	bool|string				true if found, false if not, string if other
 	* @access	private
 	*/
-	private function stopforumspam_check($username, $ip, $email)
+	private function stopforumspam_check($username, $ip, $email, $form)
 	{
 
 		$sfs_log_message = !empty($this->config['sfs_log_message']) ? $this->config['sfs_log_message'] : false;
@@ -634,7 +669,7 @@ class main_listener implements EventSubscriberInterface
 			{
 				if ($sfs_log_message)
 				{
-					$this->log_message($username, $ip, 'LOG_SFS_MESSAGE', $email, $username_freq, $ip_freq, $email_freq);
+					$this->log_message($username, $ip, 'LOG_SFS_MESSAGE', $email, $form, $username_freq, $ip_freq, $email_freq);
 				}
 				//user is a spammer
 				return $spam_score;
@@ -667,10 +702,11 @@ class main_listener implements EventSubscriberInterface
 	* @param	string	$ip			the users ip
 	* @param	string	$message	the message we are injecting
 	* @param	string	$email		email from the forum inputs
+	* @param	string	$form		FORM_* constant naming the form the attempt came from
 	* @return 	void
 	* @access	private
 	*/
-	private function log_message($username, $ip, $message, $email, $username_score = 0, $ip_score = 0, $email_score = 0)
+	private function log_message($username, $ip, $message, $email, $form, $username_score = 0, $ip_score = 0, $email_score = 0)
 	{
 
 		$sfs_ip = $this->language->lang('SFS_IP_STOPPED', $ip);
@@ -714,7 +750,11 @@ class main_listener implements EventSubscriberInterface
 		$sfs_username .= $username_score;
 		$sfs_email .= $email_score;
 
-		$this->log->add('user', $this->user->data['user_id'], $ip, $message, false, ['reportee_id' => $this->user->data['user_id'], $sfs_username, $sfs_ip, $sfs_email]);
+		// The form is a fourth value: entries logged before it was added have
+		// three, and phpBB shows the missing one as empty text
+		$sfs_form = $this->language->lang('SFS_FORM', $this->language->lang($form));
+
+		$this->log->add('user', $this->user->data['user_id'], $ip, $message, false, ['reportee_id' => $this->user->data['user_id'], $sfs_username, $sfs_ip, $sfs_email, $sfs_form]);
 	}
 
 	/**
