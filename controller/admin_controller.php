@@ -35,6 +35,10 @@ class admin_controller implements admin_interface
 	/** Highest accepted Stop Forum Spam threshold */
 	const THRESHOLD_MAX = 99;
 
+	/** Lowest and highest accepted approval queue confidence, in percent */
+	const QUEUE_CONFIDENCE_MIN = 1;
+	const QUEUE_CONFIDENCE_MAX = 100;
+
 	/** Ban lengths offered in the settings, in minutes, with their core language keys */
 	const BAN_LENGTHS = [
 		0		=> 'PERMANENT',
@@ -229,8 +233,14 @@ class admin_controller implements admin_interface
 
 			$has_api_key = $this->request->variable('sfs_api_key', '', true);
 
-			$check_row = ['sfs_threshold' => $this->request->variable('sfs_threshold', 0)];
-			$validate_row = ['sfs_threshold' => ['num', false, self::THRESHOLD_MIN, self::THRESHOLD_MAX]];
+			$check_row = [
+				'sfs_threshold'			=> $this->request->variable('sfs_threshold', 0),
+				'sfs_queue_confidence'	=> $this->request->variable('sfs_queue_confidence', 0),
+			];
+			$validate_row = [
+				'sfs_threshold'			=> ['num', false, self::THRESHOLD_MIN, self::THRESHOLD_MAX],
+				'sfs_queue_confidence'	=> ['num', false, self::QUEUE_CONFIDENCE_MIN, self::QUEUE_CONFIDENCE_MAX],
+			];
 			// validate_data() returns language keys; translate them for display
 			$error = array_map([$this->language, 'lang'], validate_data($check_row, $validate_row));
 
@@ -261,6 +271,9 @@ class admin_controller implements admin_interface
 			'SFS_BAN_IP'	=> ($this->config['sfs_ban_ip']) ? true : false,
 			'SFS_LOG_MESSAGE'	=> ($this->config['sfs_log_message']) ? true : false,
 			'SFS_DOWN'		=> ($this->config['sfs_down']) ? true : false,
+			'SFS_QUEUE'		=> !empty($this->config['sfs_queue']),
+			'SFS_QUEUE_CONFIDENCE'	=> (int) $this->config['sfs_queue_confidence'],
+			'SFS_QUEUE_DOWN'	=> !empty($this->config['sfs_queue_down']),
 			'SFS_BY_NAME'	=> ($this->config['sfs_by_name']) ? true : false,
 			'SFS_BY_EMAIL'	=> ($this->config['sfs_by_email']) ? true : false,
 			'SFS_BY_IP'		=> ($this->config['sfs_by_ip']) ? true : false,
@@ -297,6 +310,9 @@ class admin_controller implements admin_interface
 		$this->config->set('sfs_ban_ip', $this->request->variable('sfs_ban_ip', 0));
 		$this->config->set('sfs_log_message', $this->request->variable('sfs_log_message', 0));
 		$this->config->set('sfs_down', $this->request->variable('sfs_down', 0));
+		$this->config->set('sfs_queue', $this->request->variable('sfs_queue', 0));
+		$this->config->set('sfs_queue_confidence', $this->request->variable('sfs_queue_confidence', 0));
+		$this->config->set('sfs_queue_down', $this->request->variable('sfs_queue_down', 0));
 		$this->config->set('sfs_by_name', $this->request->variable('sfs_by_name', 0));
 		$this->config->set('sfs_by_email', $this->request->variable('sfs_by_email', 0));
 		$this->config->set('sfs_by_ip', $this->request->variable('sfs_by_ip', 0));

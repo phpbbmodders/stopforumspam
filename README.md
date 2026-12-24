@@ -9,6 +9,7 @@ Checks registrations and guest posts against the Stop Forum Spam database and le
 - Checks the username, email address and IP address of new registrations, and of guest posts and guest messages sent through phpBB's contact form, against [Stop Forum Spam](https://www.stopforumspam.com/). Each check can be switched on or off, and you set how many database hits count as spam.
 - Detected spammers can be shown an error, or sent to a fake success page so they think it worked. Optionally bans them and logs the block in the ACP.
 - Choose whether registration and posting go through when Stop Forum Spam can't be reached.
+- Optionally sends suspected spam to the approval queue instead: new topics and replies from guests and newly registered members are held when Stop Forum Spam's confidence for their user name, email or IP address reaches your setting (50% by default). Newly registered members who reach the blocking threshold are held instead of refused. Moderators find held posts, with their scores, on a **Stop Forum Spam** tab in the MCP, as well as in the usual approval queue. Off by default.
 - With a Stop Forum Spam API key, administrators and moderators get a button to report a post's author, and users can optionally report private messages they received. Reports can raise a board notification.
 - On phpBB 3.3.20 or later, moderators can also report a post's author while disapproving the post from the moderation queue.
 - Works with [Contact Admin](https://github.com/phpbbmodders/contactadmin): its contact form is checked too.
@@ -17,9 +18,11 @@ Checks registrations and guest posts against the Stop Forum Spam database and le
 
 ## Screenshots
 
-<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="576"></a>
+<a href="docs/images/screenshots/stopforumspam-acp-settings.png"><img src="docs/images/screenshots/stopforumspam-acp-settings.png" alt="The Stop Forum Spam settings page in the ACP" width="640" height="686"></a>
 
 <a href="docs/images/screenshots/stopforumspam-report-button.png"><img src="docs/images/screenshots/stopforumspam-report-button.png" alt="The Report to Stop Forum Spam button on a post, outlined" width="640" height="67"></a>
+
+<a href="docs/images/screenshots/stopforumspam-mcp-queue.png"><img src="docs/images/screenshots/stopforumspam-mcp-queue.png" alt="The Stop Forum Spam tab in the MCP, listing two held posts with their scores" width="640" height="234"></a>
 
 <a href="docs/images/screenshots/stopforumspam-disapprove-report.png"><img src="docs/images/screenshots/stopforumspam-disapprove-report.png" alt="The Report the poster to Stop Forum Spam checkbox on the Disapprove post form" width="640" height="149"></a>
 

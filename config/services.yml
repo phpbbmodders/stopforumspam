@@ -4,6 +4,7 @@ services:
         bind:
             $auth: '@auth'
             $cache: '@cache'
+            $cache_driver: '@cache.driver'
             $config: '@config'
             $content_visibility: '@content.visibility'
             $container: '@service_container'
@@ -19,6 +20,8 @@ services:
             $php_ext: '%core.php_ext%'
             $sfsgroups: '@phpbbmodders.stopforumspam.core.sfsgroups'
             $sfsapi: '@phpbbmodders.stopforumspam.core.sfsapi'
+            $sfsqueue: '@phpbbmodders.stopforumspam.core.sfsqueue'
+            $sfs_queue_table: '%core.table_prefix%sfs_queue'
             $contactadmin: '@?phpbbmodders.contactadmin.main.controller'
 
     phpbbmodders.stopforumspam.admin.controller:
@@ -26,6 +29,11 @@ services:
 
     phpbbmodders.stopforumspam.mainlistener:
         class: phpbbmodders\stopforumspam\event\main_listener
+        tags:
+            - { name: event.listener }
+
+    phpbbmodders.stopforumspam.queuelistener:
+        class: phpbbmodders\stopforumspam\event\queue_listener
         tags:
             - { name: event.listener }
 
@@ -45,3 +53,6 @@ services:
 
     phpbbmodders.stopforumspam.core.sfsapi:
         class: phpbbmodders\stopforumspam\core\sfsapi
+
+    phpbbmodders.stopforumspam.core.sfsqueue:
+        class: phpbbmodders\stopforumspam\core\sfsqueue

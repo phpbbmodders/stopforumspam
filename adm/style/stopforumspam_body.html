@@ -82,6 +82,20 @@
 				<input type="radio" class="radio" name="sfs_down" value="0" {% if not SFS_DOWN %}id="sfs_down" checked="checked"{% endif %} /> {{ lang('NO') }}</dd>
 		</dl>
 		<dl>
+			<dt><label for="sfs_queue">{{ lang('SFS_QUEUE') }}{{ lang('COLON') }}</label><br>{{ lang('SFS_QUEUE_EXPLAIN') }}</dt>
+			<dd><input type="radio" class="radio" name="sfs_queue" value="1" {% if SFS_QUEUE %}id="sfs_queue" checked="checked"{% endif %}/> {{ lang('YES') }} &nbsp;
+				<input type="radio" class="radio" name="sfs_queue" value="0" {% if not SFS_QUEUE %}id="sfs_queue" checked="checked"{% endif %} /> {{ lang('NO') }}</dd>
+		</dl>
+		<dl>
+			<dt><label for="sfs_queue_confidence">{{ lang('SFS_QUEUE_CONFIDENCE') }}{{ lang('COLON') }}</label><br>{{ lang('SFS_QUEUE_CONFIDENCE_EXPLAIN') }}</dt>
+			<dd><input type="number" name="sfs_queue_confidence" id="sfs_queue_confidence" min="1" max="100" size="5" value="{{ SFS_QUEUE_CONFIDENCE }}" /> %</dd>
+		</dl>
+		<dl>
+			<dt><label for="sfs_queue_down">{{ lang('SFS_QUEUE_DOWN') }}{{ lang('COLON') }}</label><br>{{ lang('SFS_QUEUE_DOWN_EXPLAIN') }}</dt>
+			<dd><input type="radio" class="radio" name="sfs_queue_down" value="1" {% if SFS_QUEUE_DOWN %}id="sfs_queue_down" checked="checked"{% endif %}/> {{ lang('SFS_QUEUE_DOWN_HOLD') }} &nbsp;
+				<input type="radio" class="radio" name="sfs_queue_down" value="0" {% if not SFS_QUEUE_DOWN %}id="sfs_queue_down" checked="checked"{% endif %} /> {{ lang('SFS_QUEUE_DOWN_ALLOW') }}</dd>
+		</dl>
+		<dl>
 			<dt><label for="sfs_api_key">{{ lang('SFS_API_KEY') }}{{ lang('COLON') }}</label><br />{{ lang('SFS_API_KEY_EXPLAIN') }}</dt>
 			<dd><input type="text" name="sfs_api_key" id="sfs_api_key" class="input" value="{{ SFS_API_KEY }}" /></dd>
 		</dl>
