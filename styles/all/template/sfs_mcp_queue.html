@@ -1,0 +1,79 @@
+{% include 'mcp_header.html' %}
+
+<form id="mcp" method="post" action="{{ U_ACTION }}">
+
+<h2>{{ lang('MCP_SFS_QUEUE_POSTS') }}</h2>
+
+<div class="panel">
+	<div class="inner">
+
+	<p>{{ lang('MCP_SFS_QUEUE_EXPLAIN') }}</p>
+
+	{% if loops.held|length %}
+		<div class="action-bar bar-top">
+			<div class="pagination">
+				{{ TOTAL_HELD }}
+				{% if loops.pagination|length %}
+					{% include 'pagination.html' %}
+				{% endif %}
+			</div>
+		</div>
+
+		<ul class="topiclist missing-column">
+			<li class="header">
+				<dl>
+					<dt><div class="list-inner">{{ lang('POST') }}</div></dt>
+					<dd class="moderation"><span>{{ lang('SFS_QUEUE_HELD') }}</span></dd>
+					<dd class="mark">{{ lang('MARK') }}</dd>
+				</dl>
+			</li>
+		</ul>
+		<ul class="topiclist cplist missing-column responsive-show-all sfs-queue">
+		{% for held in loops.held %}
+			<li class="row {% if loop.index is odd %}bg1{% else %}bg2{% endif %}">
+				<dl>
+					<dt>
+						<div class="list-inner">
+							<a href="{{ held.U_DETAILS }}" class="topictitle">{{ held.POST_SUBJECT }}</a><br />
+							<span>{{ lang('POST_BY_AUTHOR') }} {{ held.POSTER }} &bull; {{ lang('IP') }}{{ lang('COLON') }} {{ held.POSTER_IP }} &bull; {{ lang('FORUM') }}{{ lang('COLON') }} <a href="{{ held.U_FORUM }}">{{ held.FORUM_NAME }}</a></span><br />
+							{% if held.S_DOWN %}
+								<span>{{ lang('SFS_QUEUE_DOWN_EXPLAIN') }}</span>
+							{% else %}
+								<span>{{ lang('USERNAME') }}{{ lang('COLON') }} {{ held.USERNAME_SCORE }} &bull; {{ lang('EMAIL') }}{{ lang('COLON') }} {{ held.EMAIL_SCORE }} &bull; {{ lang('IP') }}{{ lang('COLON') }} {{ held.IP_SCORE }}</span>
+							{% endif %}
+						</div>
+					</dt>
+					<dd class="moderation"><span>{{ held.HELD_TIME }}<br />{{ held.REASON }}</span></dd>
+					<dd class="mark"><input type="checkbox" name="post_id_list[]" value="{{ held.POST_ID }}" /></dd>
+				</dl>
+			</li>
+		{% endfor %}
+		</ul>
+
+		<div class="action-bar bottom">
+			<div class="pagination">
+				{{ TOTAL_HELD }}
+				{% if loops.pagination|length %}
+					{% include 'pagination.html' %}
+				{% endif %}
+			</div>
+		</div>
+	{% else %}
+		<p class="notopics"><strong>{{ lang('SFS_QUEUE_EMPTY') }}</strong></p>
+	{% endif %}
+
+	</div>
+</div>
+
+{% if loops.held|length %}
+	<fieldset class="display-actions">
+		<input class="button2" type="submit" name="action[disapprove]" value="{{ lang('DISAPPROVE')|e('html_attr') }}" />&nbsp;
+		<input class="button1" type="submit" name="action[approve]" value="{{ lang('APPROVE')|e('html_attr') }}" />
+		<div>
+			<a href="#" onclick="marklist('mcp', 'post_id_list', true); return false;">{{ lang('MARK_ALL') }}</a> :: <a href="#" onclick="marklist('mcp', 'post_id_list', false); return false;">{{ lang('UNMARK_ALL') }}</a>
+		</div>
+	</fieldset>
+{% endif %}
+</form>
+
+{% include 'mcp_footer.html' %}

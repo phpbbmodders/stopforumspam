@@ -23,6 +23,7 @@ use phpbb\template\template;
 use phpbb\user;
 use phpbbmodders\stopforumspam\core\sfsgroups as sfsgroups;
 use phpbbmodders\stopforumspam\core\sfsapi as sfsapi;
+use phpbbmodders\stopforumspam\core\sfsqueue;
 use phpbbmodders\contactadmin\controller\main_controller as contactadmin;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -67,6 +68,9 @@ class main_listener implements EventSubscriberInterface
 	/** @var sfsapi */
 	protected $sfsapi;
 
+	/** @var sfsqueue */
+	protected $sfsqueue;
+
 	/** @var string root_path */
 	protected $root_path;
 
@@ -91,6 +95,7 @@ class main_listener implements EventSubscriberInterface
 		user $user,
 		sfsgroups $sfsgroups,
 		sfsapi $sfsapi,
+		sfsqueue $sfsqueue,
 		string $root_path,
 		string $php_ext,
 		?contactadmin $contactadmin = null)
@@ -106,6 +111,7 @@ class main_listener implements EventSubscriberInterface
 		$this->user = $user;
 		$this->sfsgroups = $sfsgroups;
 		$this->sfsapi = $sfsapi;
+		$this->sfsqueue = $sfsqueue;
 		$this->root_path = $root_path;
 		$this->php_ext = $php_ext;
 		$this->contactadmin = $contactadmin;
@@ -587,6 +593,10 @@ class main_listener implements EventSubscriberInterface
 		$json = $this->sfsapi->sfsapi('query', $username, $ip, $email);
 
 		$json_decode = is_string($json) ? json_decode($json, true) : null;
+
+		// Guest posts that get through are checked again for the approval
+		// queue; keep the answer so Stop Forum Spam isn't asked twice
+		$this->sfsqueue->remember_guest_answer(sfsqueue::decode($json));
 
 		// If there is a curl error as set in sfs_api, log the error
 		if (isset($json_decode[sfsapi::CURL_ERROR_KEY]))

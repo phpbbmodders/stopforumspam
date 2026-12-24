@@ -22,7 +22,9 @@ The goal is not to reopen every historical request. Instead, feasible improvemen
 **Original Issue:** [https://github.com/phpbbmodders/stopforumspam/issues/9](https://github.com/phpbbmodders/stopforumspam/issues/9)\
 **Priority:** High\
 **Feasibility:** High\
-**Status:** Needs verification
+**Status:** Implemented in 1.7.0-dev (12/23/2026)
+
+**Outcome:** Newly registered members' new topics and replies are checked, alongside guests'. Instead of refusing them, suspected spam goes to the approval queue, with a Stop Forum Spam tab in the MCP. See the README's Features section.
 
 ### Background
 
@@ -306,7 +308,7 @@ Add the following entries, preserving the original issue and PR URLs.
 
 | Candidate                         | References                                                                                                                                                                                                                            | Priority   | Status               |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------- |
-| Newly registered user post checks | [https://github.com/phpbbmodders/stopforumspam/issues/9](https://github.com/phpbbmodders/stopforumspam/issues/9)                                                                                                                      | High       | Needs verification   |
+| Newly registered user post checks | [https://github.com/phpbbmodders/stopforumspam/issues/9](https://github.com/phpbbmodders/stopforumspam/issues/9)                                                                                                                      | High       | Implemented          |
 | Evidence-based ACP reporting      | [https://github.com/phpbbmodders/stopforumspam/issues/53](https://github.com/phpbbmodders/stopforumspam/issues/53) and [https://github.com/phpbbmodders/stopforumspam/pull/7](https://github.com/phpbbmodders/stopforumspam/pull/7)   | High       | Needs design         |
 | API error diagnostics             | [https://github.com/phpbbmodders/stopforumspam/issues/45](https://github.com/phpbbmodders/stopforumspam/issues/45) and [https://github.com/phpbbmodders/stopforumspam/pull/46](https://github.com/phpbbmodders/stopforumspam/pull/46) | High       | Audit implementation |
 | Configurable ban duration         | [https://github.com/phpbbmodders/stopforumspam/pull/13](https://github.com/phpbbmodders/stopforumspam/pull/13)                                                                                                                        | Medium     | Needs verification   |
@@ -349,7 +351,7 @@ Original issues should generally remain closed. The TODO should track newly appr
 
 Add the feasible historical requests to `docs/TODO.md` as a structured review backlog.
 
-Prioritize newly registered user checks, evidence-based ACP reporting, API diagnostics, and improved logging.
+Prioritize evidence-based ACP reporting, API diagnostics, and improved logging. Newly registered user checks were built in 1.7.0-dev.
 
 Consider configurable ban duration, regional API endpoints, reporting safeguards, and blocked-user messaging after verifying current functionality.
 

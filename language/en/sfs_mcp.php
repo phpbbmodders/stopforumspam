@@ -38,4 +38,19 @@ $lang = array_merge($lang, [
 	'LOG_SFS_REPORTED' => '<strong>User was reported to Stop Forum Spam</strong><br>» %1$s',
 	'LOG_SFS_REPORT_FAILED' => '<strong>Reporting a disapproved post’s poster to Stop Forum Spam failed</strong><br>» %1$s',
 	'SFS_REPORT_DISAPPROVED' => 'Report the poster to Stop Forum Spam',
+
+	// Posts held for approval
+	'MCP_SFS_QUEUE_EXPLAIN'	=> 'New topics and replies that Stop Forum Spam held for approval, in the forums where you can approve posts. They are also in the usual approval queue. Open a post to read it before you decide.',
+	'SFS_QUEUE_HELD'		=> 'Held',
+	'SFS_QUEUE_EMPTY'		=> 'No posts are held.',
+	'SFS_QUEUE_TOTAL'		=> [
+		1	=> '%d held post',
+		2	=> '%d held posts',
+	],
+	'SFS_QUEUE_REASON_SCORE'	=> 'Stop Forum Spam score',
+	'SFS_QUEUE_REASON_DOWN'		=> 'Stop Forum Spam was down',
+	'SFS_QUEUE_DOWN_EXPLAIN'	=> 'Stop Forum Spam couldn’t be reached, so there are no scores.',
+	'SFS_QUEUE_SCORE'		=> '%1$s%% confidence, frequency %2$d',
+	'SFS_QUEUE_NOT_LISTED'	=> 'Not listed',
+	'SFS_QUEUE_NOT_CHECKED'	=> 'Not checked',
 ]);
