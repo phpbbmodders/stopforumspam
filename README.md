@@ -7,7 +7,7 @@ Checks registrations and guest posts against the Stop Forum Spam database and le
 ## Features
 
 - Checks the username, email address and IP address of new registrations, and of guest posts and guest messages sent through phpBB's contact form, against [Stop Forum Spam](https://www.stopforumspam.com/). Each check can be switched on or off, and you set how many database hits count as spam.
-- Detected spammers can be shown an error, or sent to a fake success page so they think it worked. Optionally bans them and logs the block in the ACP.
+- Detected spammers can be shown an error, or sent to a fake success page so they think it worked. Optionally bans them and logs the block in the ACP, with the form it came from (registration, guest post, contact page or Contact Admin).
 - Choose whether registration and posting go through when Stop Forum Spam can't be reached.
 - Optionally sends suspected spam to the approval queue instead: new topics and replies from guests and newly registered members are held when Stop Forum Spam's confidence for their user name, email or IP address reaches your setting (50% by default). Newly registered members who reach the blocking threshold are held instead of refused. Moderators find held posts, with their scores, on a **Stop Forum Spam** tab in the MCP, as well as in the usual approval queue. Off by default.
 - With a Stop Forum Spam API key, administrators and moderators get a button to report a post's author, and users can optionally report private messages they received. Reports can raise a board notification.
