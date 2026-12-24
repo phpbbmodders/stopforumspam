@@ -139,7 +139,7 @@ class main_listener implements EventSubscriberInterface
 			'core.viewtopic_modify_post_row'		=> 'viewtopic_modify_post_row',
 			'core.ucp_pm_view_message'				=> 'ucp_pm_view_message',
 			// Custom events for integration with Contact Admin Extension
-			'phpbbmodders.contactadmin.modify_data_and_error'	=> 'user_sfs_validate_registration',
+			'phpbbmodders.contactadmin.modify_data_and_error'	=> 'user_sfs_validate_contactadmin',
 			// phpBB default contact us page
 			'core.message_admin_form_submit_before'	=> 'message_admin_form_submit_before',
 		];
@@ -171,14 +171,42 @@ class main_listener implements EventSubscriberInterface
 	*/
 	public function user_sfs_validate_registration($event)
 	{
-		if ($this->config['allow_sfs'] == false)
+		$this->validate_registration_data($event, self::FORM_REGISTRATION);
+	}
+
+	/**
+	* user_sfs_validate_contactadmin		validate Contact Admin's form, when that check is turned on
+	*
+	* Its own method, rather than a page name test in the registration check:
+	* phpBB 4.0's routes have no app.php, so that test never matched there
+	*
+	* @param	$event	the event object
+	* @return 	null
+	* @access	public
+	*/
+	public function user_sfs_validate_contactadmin($event)
+	{
+		if (!$this->config['sfs_contactadmin'])
 		{
-			return false;
+			return;
 		}
 
-		if ($this->user->page['page_name'] == 'app.' . $this->php_ext . '/contactadmin' && !$this->config['sfs_contactadmin'])
+		$this->validate_registration_data($event, self::FORM_CONTACTADMIN);
+	}
+
+	/**
+	* validate_registration_data		check a registration or Contact Admin submission
+	*
+	* @param	$event	the event object, with data (username, email) and error
+	* @param	string	$form	FORM_* constant naming the form, for the log entry
+	* @return 	null
+	* @access	private
+	*/
+	private function validate_registration_data($event, $form)
+	{
+		if ($this->config['allow_sfs'] == false)
 		{
-			return false;
+			return;
 		}
 
 		$error_array = $event['error'];
@@ -195,8 +223,6 @@ class main_listener implements EventSubscriberInterface
 		*/
 		if (!count($error_array))
 		{
-			// Contact Admin's form shares this check with registration
-			$form = ($this->user->page['page_name'] == 'app.' . $this->php_ext . '/contactadmin') ? self::FORM_CONTACTADMIN : self::FORM_REGISTRATION;
 			$check = $this->stopforumspam_check($event['data']['username'], $this->user->ip, $event['data']['email'], $form);
 
 			if ($check)
