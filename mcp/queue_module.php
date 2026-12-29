@@ -126,10 +126,10 @@ class queue_module
 
 				$template->assign_block_vars('held', [
 					'POST_ID'		=> $post_id,
-					'POST_SUBJECT'	=> $row['post_subject'],
+					'POST_SUBJECT'	=> ($row['post_subject'] !== '') ? $row['post_subject'] : $language->lang('NO_SUBJECT'),
 					'FORUM_NAME'	=> $row['forum_name'],
 					'POSTER'		=> get_username_string('full', (int) $row['poster_id'], $row['username'], $row['user_colour'], $row['post_username']),
-					'POSTER_IP'		=> $row['poster_ip'],
+					'POSTER_IP'		=> $auth->acl_get('m_info', $forum_id) ? $row['poster_ip'] : '',
 					'HELD_TIME'		=> $user->format_date((int) $row['queue_time']),
 					'REASON'		=> $language->lang($is_down ? 'SFS_QUEUE_REASON_DOWN' : 'SFS_QUEUE_REASON_SCORE'),
 					'S_DOWN'		=> $is_down,

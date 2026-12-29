@@ -191,13 +191,15 @@ class sfsqueue
 	/**
 	 * Record a held post and log it
 	 *
+	 * Moderators see the log entry in the poster's user notes, so it leaves out
+	 * the email address.
+	 *
 	 * @param int    $post_id  The held post
 	 * @param array  $result   What check() returned
 	 * @param string $username The poster's name
-	 * @param string $email    The poster's email address, for the log only
 	 * @return void
 	 */
-	public function hold($post_id, array $result, $username, $email)
+	public function hold($post_id, array $result, $username)
 	{
 		$sql = 'INSERT INTO ' . $this->queue_table . ' ' . $this->db->sql_build_array('INSERT', [
 			'post_id'			=> (int) $post_id,
@@ -220,7 +222,7 @@ class sfsqueue
 				'reportee_id'	=> (int) $this->user->data['user_id'],
 				$username,
 				$this->user->ip,
-				$email,
+				'', // Older entries have the email address here, which is no longer shown
 				self::format_confidence($result['highest']),
 			]);
 		}

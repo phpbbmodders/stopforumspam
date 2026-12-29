@@ -238,8 +238,10 @@ class main_listener implements EventSubscriberInterface
 					$this->sfsapi->sfs_ban('ip', $this->user->ip, (int) $check);
 				}
 
-				// Option to redirect spammers to fake success page instead of showing errors
-				if (!empty($this->config['sfs_fake_redirect_spammers']))
+				// Option to redirect spammers to fake success page instead of showing errors. Only for
+				// listed spammers registering: while Stop Forum Spam is down anyone gets here, and
+				// Contact Admin's form creates no account
+				if (is_int($check) && $form === self::FORM_REGISTRATION && !empty($this->config['sfs_fake_redirect_spammers']))
 				{
 					// Log the blocked attempt
 					if (!empty($this->config['sfs_log_message']))
@@ -316,7 +318,6 @@ class main_listener implements EventSubscriberInterface
 		{
 			$event['post_data'] = array_merge($event['post_data'], [
 				'email'	=> strtolower($this->request->variable('email', '')),
-				'username' => strtolower($this->request->variable('username', '')),
 				'user_ip' => $this->user->ip
 			]);
 		}
@@ -362,7 +363,8 @@ class main_listener implements EventSubscriberInterface
 				$error_array[] = $userip_error;
 			}
 
-			if (!count($error_array))
+			// Only when posting: a preview must not look up, log or ban anyone
+			if (!count($error_array) && $event['submit'])
 			{
 				$check = $this->stopforumspam_check($event['post_data']['username'], $this->user->ip, $event['post_data']['email'], self::FORM_GUEST_POST);
 
@@ -640,11 +642,12 @@ class main_listener implements EventSubscriberInterface
 		}
 
 		// Check if user is a spammer, but only if we successfully got the SFS data
-		if (isset($json_decode['success']))
+		if (!empty($json_decode['success']))
 		{
-			$username_freq = (int) $json_decode['username']['frequency'];
-			$email_freq = (int) $json_decode['email']['frequency'];
-			$ip_freq = (int) $json_decode['ip']['frequency'];
+			// A field Stop Forum Spam couldn't look up has no frequency
+			$username_freq = (int) ($json_decode['username']['frequency'] ?? 0);
+			$email_freq = (int) ($json_decode['email']['frequency'] ?? 0);
+			$ip_freq = (int) ($json_decode['ip']['frequency'] ?? 0);
 
 			// ACP settings in effect
 			if ($this->config['sfs_by_name'] == false)

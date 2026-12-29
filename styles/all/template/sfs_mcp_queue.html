@@ -35,9 +35,9 @@
 					<dt>
 						<div class="list-inner">
 							<a href="{{ held.U_DETAILS }}" class="topictitle">{{ held.POST_SUBJECT }}</a><br />
-							<span>{{ lang('POST_BY_AUTHOR') }} {{ held.POSTER }} &bull; {{ lang('IP') }}{{ lang('COLON') }} {{ held.POSTER_IP }} &bull; {{ lang('FORUM') }}{{ lang('COLON') }} <a href="{{ held.U_FORUM }}">{{ held.FORUM_NAME }}</a></span><br />
+							<span>{{ lang('POST_BY_AUTHOR') }} {{ held.POSTER }} {% if held.POSTER_IP %}&bull; {{ lang('IP') }}{{ lang('COLON') }} {{ held.POSTER_IP }} {% endif %}&bull; {{ lang('FORUM') }}{{ lang('COLON') }} <a href="{{ held.U_FORUM }}">{{ held.FORUM_NAME }}</a></span><br />
 							{% if held.S_DOWN %}
-								<span>{{ lang('SFS_QUEUE_DOWN_EXPLAIN') }}</span>
+								<span>{{ lang('SFS_QUEUE_NO_SCORES') }}</span>
 							{% else %}
 								<span>{{ lang('USERNAME') }}{{ lang('COLON') }} {{ held.USERNAME_SCORE }} &bull; {{ lang('EMAIL') }}{{ lang('COLON') }} {{ held.EMAIL_SCORE }} &bull; {{ lang('IP') }}{{ lang('COLON') }} {{ held.IP_SCORE }}</span>
 							{% endif %}

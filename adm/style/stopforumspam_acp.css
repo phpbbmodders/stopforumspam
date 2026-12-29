@@ -1,0 +1,5 @@
+/* Give link buttons their full height, so they aren't cut off and don't cover the text above on phones */
+.sfs-run-button {
+	display: inline-block;
+	margin: 3px 0;
+}

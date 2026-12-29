@@ -1,3 +1,4 @@
+{% INCLUDECSS '@phpbbmodders_stopforumspam/stopforumspam_acp.css' %}
 {% include 'overall_header.html' %}
 
 <h1>{{ lang('SFS_CONTROL') }}</h1>
@@ -127,12 +128,12 @@
 		{% if SFS_POSTS_PMS_COUNT %}
 		<dl id="sfsreportcount">
 			<dt><label>{{ lang('SFS_CLEAR') }}</label><br /><span>{{ lang('SFS_CLEAR_EXPLAIN', POSTS_REPORTED, PMS_REPORTED) }}</span></dt>
-			<dd><a class="button1" href="{{ U_CLR_REPORTS }}" data-ajax="sfsclrreports">{{ lang('RUN') }}</a></dd>
+			<dd><a class="button1 sfs-run-button" href="{{ U_CLR_REPORTS }}" data-ajax="sfsclrreports">{{ lang('RUN') }}</a></dd>
 		</dl>
 		{% endif %}
 		<dl>
 			<dt><label>{{ lang('SFS_BUILD') }}</label><br /><span>{{ lang('SFS_BUILD_EXPLAIN') }}</span></dt>
-			<dd><a class="button1" href="{{ U_BUILD_CACHE }}" data-ajax="true">{{ lang('RUN') }}</a></dd>
+			<dd><a class="button1 sfs-run-button" href="{{ U_BUILD_CACHE }}" data-ajax="true">{{ lang('RUN') }}</a></dd>
 		</dl>
 </fieldset>
 {% include 'overall_footer.html' %}

@@ -2,10 +2,11 @@
 
 	'use strict';
 
-	// Hide the report button of a post or private message once it has been reported
+	// Hide the report button of a post or private message once it has been reported.
+	// A class, not an id: phpBB copies the buttons into the menu it shows on phones
 	phpbb.addAjaxCallback('reporttosfs', function(data) {
 		if (typeof data.postid !== 'undefined') {
-			$('#sfs' + data.postid).hide();
+			$('.sfs-report-' + data.postid).hide();
 			phpbb.closeDarkenWrapper(5000);
 		}
 	});

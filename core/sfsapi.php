@@ -169,8 +169,14 @@ class sfsapi
 		{
 			$lang_display = ($type == 'user') ? $this->language->lang('SFS_USER_BANNED') : $this->language->lang('SFS_BANNED', (int) $check);
 			$ban_reason = (!empty($this->config['sfs_ban_reason'])) ? $lang_display : '';
+			$ban_args = [$type, $user_info, (int) $this->config['sfs_ban_time'], 0];
+			// phpBB 4.0 no longer has the argument for excluding someone from bans
+			if (phpbb_version_compare(PHPBB_VERSION, '4.0.0-dev', '<'))
+			{
+				$ban_args[] = false;
+			}
 			// ban the nub
-			user_ban($type, $user_info, (int) $this->config['sfs_ban_time'], 0, false, $lang_display, $ban_reason);
+			user_ban(...array_merge($ban_args, [$lang_display, $ban_reason]));
 		}
 		return;
 	}
