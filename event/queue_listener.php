@@ -31,7 +31,7 @@ class queue_listener implements EventSubscriberInterface
 	/** @var sfsqueue */
 	protected $sfsqueue;
 
-	/** @var array|null The post being held: check() result, username and email */
+	/** @var array|null The post being held: check() result and username */
 	protected $held;
 
 	public function __construct(user $user, sfsqueue $sfsqueue)
@@ -89,7 +89,7 @@ class queue_listener implements EventSubscriberInterface
 		$data['force_approved_state'] = ITEM_UNAPPROVED;
 		$event['data'] = $data;
 
-		$this->held = ['result' => $result, 'username' => $username, 'email' => $email];
+		$this->held = ['result' => $result, 'username' => $username];
 	}
 
 	/**
@@ -105,7 +105,7 @@ class queue_listener implements EventSubscriberInterface
 			return;
 		}
 
-		$this->sfsqueue->hold((int) $event['data']['post_id'], $this->held['result'], $this->held['username'], $this->held['email']);
+		$this->sfsqueue->hold((int) $event['data']['post_id'], $this->held['result'], $this->held['username']);
 		$this->held = null;
 	}
 

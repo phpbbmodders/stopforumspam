@@ -193,7 +193,7 @@ class admin_controller implements admin_interface
 				//if none have been reported there's nothing to do
 				if (empty($sfs_posts_pms_count))
 				{
-					return false;
+					$this->send_result('SFS_REPORTED_CLEARED');
 				}
 
 				if (confirm_box(true))
@@ -246,13 +246,14 @@ class admin_controller implements admin_interface
 
 			if (!count($error))
 			{
+				// Set the options the user configured
+				$this->set_options();
+
+				// After saving, because the cache is only built when a key is set
 				if (!empty($has_api_key))
 				{
 					$this->sfsgroups->build_adminsmods_cache();
 				}
-
-				// Set the options the user configured
-				$this->set_options();
 
 				$this->log->add('admin', $this->user->data['user_id'], $this->user->ip, 'LOG_SFS_CONFIG_SAVED');
 
@@ -424,7 +425,7 @@ class admin_controller implements admin_interface
 		{
 			$json_response = new json_response;
 			$json_response->send([
-				'MESSAGE_TITLE'	=> $this->language->lang('SUCCESS'),
+				'MESSAGE_TITLE'	=> $this->language->lang('INFORMATION'),
 				'MESSAGE_TEXT'	=> $this->language->lang($lang_key),
 				'success'		=> true,
 			]);

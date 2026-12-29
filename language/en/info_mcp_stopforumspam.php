@@ -36,4 +36,8 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, [
 	'MCP_SFS_QUEUE'			=> 'Stop Forum Spam',
 	'MCP_SFS_QUEUE_POSTS'	=> 'Held posts',
+
+	// Log entries shown in a member's user notes
+	'LOG_SFS_QUEUED'		=> '<strong>Stop Forum Spam held a post for approval</strong>:<br />Username: %1$s<br />IP: %2$s<br />Highest confidence: %4$s%%',
+	'LOG_SFS_QUEUED_DOWN'	=> '<strong>Stop Forum Spam was down, so a post was held for approval</strong>:<br />Username: %1$s<br />IP: %2$s',
 ]);

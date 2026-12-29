@@ -35,6 +35,9 @@ class sfsqueue_test extends \phpbb_test_case
 	/** @var \phpbb\user */
 	protected $user;
 
+	/** @var array Log entries added: operation and data */
+	protected $logged = [];
+
 	protected function setUp(): void
 	{
 		parent::setUp();
@@ -61,6 +64,7 @@ class sfsqueue_test extends \phpbb_test_case
 			'sfs_log_message'		=> 0,
 		]);
 		$this->cached = [];
+		$this->logged = [];
 		$this->sfsapi = $this->getMockBuilder(sfsapi::class)->disableOriginalConstructor()->getMock();
 		$this->auth = $this->getMockBuilder('\phpbb\auth\auth')->disableOriginalConstructor()->getMock();
 		$this->user = $this->getMockBuilder('\phpbb\user')->disableOriginalConstructor()->getMock();
@@ -82,6 +86,9 @@ class sfsqueue_test extends \phpbb_test_case
 		});
 		$db = $this->getMockBuilder('\phpbb\db\driver\driver_interface')->getMock();
 		$log = $this->getMockBuilder('\phpbb\log\log_interface')->getMock();
+		$log->method('add')->willReturnCallback(function ($mode, $user_id, $log_ip, $operation, $time = false, $data = []) {
+			$this->logged[] = [$operation, $data];
+		});
 
 		return new sfsqueue($this->auth, $cache, $this->config, $db, $log, $this->user, $this->sfsapi, 'phpbb_sfs_queue');
 	}
@@ -241,5 +248,47 @@ class sfsqueue_test extends \phpbb_test_case
 		$this->auth->method('acl_getf_global')->willReturn(true);
 
 		$this->assertFalse($this->queue()->applies());
+	}
+
+	public static function log_data()
+	{
+		return [
+			'score'	=> [sfsqueue::REASON_SCORE, 'LOG_SFS_QUEUED'],
+			'down'	=> [sfsqueue::REASON_DOWN, 'LOG_SFS_QUEUED_DOWN'],
+		];
+	}
+
+	/**
+	 * Moderators see the entry in the poster's user notes, so it must have a
+	 * text there and never show the email address, not even in entries logged
+	 * before it was left out
+	 *
+	 * @dataProvider log_data
+	 */
+	public function test_log_entry_has_a_moderator_text_without_the_email($reason, $operation)
+	{
+		$this->config->set('sfs_log_message', 1);
+		$result = sfsqueue::assess(self::ip_answer(80.0), self::ALL, 50, 5, true);
+
+		$this->queue()->hold(7, array_merge($result, ['reason' => $reason]), 'NewMember');
+
+		$this->assertSame($operation, $this->logged[0][0]);
+		unset($this->logged[0][1]['reportee_id']);
+
+		$old_entry = ['NewMember', '192.0.2.1', 'new@example.com', '80'];
+		foreach (['info_mcp_stopforumspam', 'acp/info_acp_stopforumspam'] as $file)
+		{
+			$lang = [];
+			include __DIR__ . '/../../language/en/' . $file . '.php';
+
+			foreach ([$this->logged[0][1], $old_entry] as $data)
+			{
+				$text = vsprintf($lang[$operation], $data);
+				$this->assertStringNotContainsString('@', $text);
+				$this->assertStringContainsString('NewMember', $text);
+				$this->assertStringContainsString('192.0.2.1', $text);
+				$this->assertSame($reason === sfsqueue::REASON_SCORE, strpos($text, '80%') !== false);
+			}
+		}
 	}
 }

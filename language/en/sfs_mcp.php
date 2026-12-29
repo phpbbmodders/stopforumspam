@@ -49,7 +49,7 @@ $lang = array_merge($lang, [
 	],
 	'SFS_QUEUE_REASON_SCORE'	=> 'Stop Forum Spam score',
 	'SFS_QUEUE_REASON_DOWN'		=> 'Stop Forum Spam was down',
-	'SFS_QUEUE_DOWN_EXPLAIN'	=> 'Stop Forum Spam couldn’t be reached, so there are no scores.',
+	'SFS_QUEUE_NO_SCORES'	=> 'Stop Forum Spam couldn’t be reached, so there are no scores.',
 	'SFS_QUEUE_SCORE'		=> '%1$s%% confidence, frequency %2$d',
 	'SFS_QUEUE_NOT_LISTED'	=> 'Not listed',
 	'SFS_QUEUE_NOT_CHECKED'	=> 'Not checked',
